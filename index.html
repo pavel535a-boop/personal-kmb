@@ -1154,6 +1154,35 @@ body:has(#board .routes){padding-top:clamp(16px,4vh,52px);padding-inline:2.4vw}
   font:inherit;line-height:1.45;text-align:left;color:inherit
 }
 #statusLine .history:is(:hover,:focus-visible){color:#e4e6ed}
+/* iPad portrait */
+@media (min-width:700px) and (max-width:1032px) and (orientation:portrait){
+  #board .today .focus{min-height:0;padding:9px 12px;border-radius:18px}
+  #board .today .focus .feature{min-height:0;padding:0;gap:5px}
+  #board .today .focus .feature>.grow,#board .today .focus .empty{font-size:19px;line-height:1.2;padding:4px 0;min-height:38px}
+  #board .today .focus .controls{gap:5px;margin:0;flex-wrap:wrap}
+  #board .today .focus .duration{font-size:17px}
+  #board .today .focus .time-action{padding:5px 10px;font-size:14px}
+  #board .today .plan{margin-top:0;min-height:0}
+  #board .today .extras{order:3;margin-top:0;gap:4px}
+  #board .today .extras .empty{min-height:38px}
+}
+@media (min-width:700px) and (max-width:900px) and (orientation:portrait){
+  body:has(#board .routes){padding:10px 14px}
+  body header{margin-bottom:6px;row-gap:4px}
+  #board{gap:9px}
+  #board .today{gap:5px 12px;align-items:start;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr)}
+  #board .today .focus{grid-column:1;grid-row:1/3}
+  #board .today .plan{grid-column:2;grid-row:1}
+  #board .today .extras{grid-column:2;grid-row:2}
+  #board .today .plan .zone{gap:3px}
+  #board .today .plan .task .grow{padding-block:3px}
+  #board .projects{padding-top:6px}
+  #board .projects .routes{padding-top:8px;gap:10px;--scene:30%}
+  #board .family .branches{padding-block:2%}
+  #board .priorities .matrix{grid-template-columns:1fr 1fr 1.25fr;gap:6px}
+  #board .priorities .matrix .quad{grid-column:auto;padding:7px;min-width:0}
+}
+
 </style></head><body>
 <header><h1 class=grow><time id="todayDate"></time></h1><nav class="planTools"><button class="map-link" onclick="mind()"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="7" width="6" height="6" rx="1"/><path d="M7 10h4V4h3m-3 6v6h3"/><circle cx="16" cy="4" r="2"/><circle cx="16" cy="16" r="2"/></svg>Интеллект-карта</button><button id="photo" aria-label="Скачать проекты в JPEG" title="Скачать проекты, цели и задачи в JPEG" onclick="projectPhoto()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffda88" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="new-project" aria-label="Новый проект" onclick="newP()">＋ Проект</button><button class="add-task" aria-label="Добавить задачу" title="Добавить задачу" onclick="edit()">＋ Задача</button></nav><div class=file-state>
     <div class=source><small>Планер</small><b id=currentFile></b></div>
@@ -1460,15 +1489,6 @@ m.oncancel=e=>{e.preventDefault();if(active==='preview'){if(!replacing)$('cancel
 m.onclick=e=>{if(e.target===m&&active!='start'&&active!='preview'){let r=m.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){mapBack=null;closeBox()}}}
 function start(d){D=d;closeBox();commit()}
 function load(d){initialized=true;revision=d?.revision??null;D=d||blank();migrate();draw();if(!d){modal('Личный КМБ',`<p>Выбери, с чего начать. Все записи останутся в этом браузере.</p><div class=stack style="margin-top:16px"><button class=primary onclick="start(example())">Открыть с примерами</button><button onclick="start(blank())">Начать с чистого листа</button><button onclick="$('loadfile').click()">Загрузить копию JSON</button></div>`,'start');m.querySelector('.square').hidden=true}}
-function arrangeProjects(d){
- const find=names=>d.projects.find(p=>!p.hidden&&names.includes(p.name.trim()))
- const mentor=find(['Менторство','Наставничество']),gym=find(['Зал','Зал и команда'])
- for(const [child,parent] of [[find(['Книга']),mentor],[find(['Продвижение']),mentor],[find(['КМБ-2','КМБ','Курс молодого бойца','Курс молодого борца']),gym]]){
-   if(child&&parent){child.parentId=parent.id;child.updated=date()}
- }
- const other=find(['За границей'])
- if(other){other.name='Прочие дела';other.updated=date()}
-}
 function parentProject(p){
  const parent=proj(p.parentId)
  return parent&&!parent.hidden&&!parent.parentId?parent:null
