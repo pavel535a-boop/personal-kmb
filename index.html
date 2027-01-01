@@ -1183,6 +1183,13 @@ body:has(#board .routes){padding-top:clamp(16px,4vh,52px);padding-inline:2.4vw}
   #board .priorities .matrix .quad{grid-column:auto;padding:7px;min-width:0}
 }
 
+body header .quick-copy button:is(#downloadCopy,#telegramCopy,#importCopy){flex:none;width:42px;min-width:42px;min-height:42px;height:42px;padding:0}
+body header .quick-copy svg{width:21px;height:21px}
+body header .quick-copy #telegramCopy{background:#18374c}
+body header .quick-copy #telegramCopy svg{color:#69ccff}
+body header .quick-copy #telegramCopy:disabled{opacity:.55;cursor:progress}
+body header .quick-copy button:focus-visible{outline:2px solid #ffda88;outline-offset:-3px}
+.stack a[href^="https://t.me/"]{color:#69ccff}
 </style><link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1195,14 +1202,12 @@ body:has(#board .routes){padding-top:clamp(16px,4vh,52px);padding-inline:2.4vw}
     <div class=recent><small id=copyLabel>Последняя копия</small><b id=recentFile></b></div>
     <button id=freshness onclick="backupMenu()"></button>
   </div><div class="quick-copy">
-<button type="button" onclick="download()" title="Скачать копию JSON" aria-label="Скачать копию JSON">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать
-</button>
-<button type="button" id="saveAs" onclick="saveCopyAs()" title="Сохранить копию JSON в папку, включая Google Диск" aria-label="Выбрать папку для копии JSON">
-<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-</button>
-<button type="button" id="importCopy" onclick="$('loadfile').click()" aria-label="Загрузить и сравнить копию JSON" title="Загрузить и сравнить копию JSON">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></button>
+<button type="button" id="downloadCopy" onclick="download()" title="Скачать копию JSON" aria-label="Скачать копию JSON">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
+<button type="button" id="telegramCopy" onclick="sendTelegramCopy()" title="Сохранить копию и отправить в Telegram" aria-label="Сохранить копию и отправить в Telegram">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3 2 11l7 2.5L18 6l-7 9 6.5 5L21.5 3ZM11 15l-.5 4 3-2.1"/></svg></button>
+<button type="button" id="importCopy" onclick="$('loadfile').click()" title="Загрузить и сравнить копию JSON" aria-label="Загрузить и сравнить копию JSON">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></button>
 </div><button class="ideas" aria-label="Идеи" title="Идеи" onclick="ideas()"><svg class="ideas-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4"/></svg>Идеи</button><button class=square onclick="menu()" aria-label="Меню">⋯</button></header>
 <div id="alarm" role="status"></div><main id="board"></main><footer id="statusLine"></footer><dialog id="modal"></dialog>
 <dialog id="guard" aria-labelledby="guardTitle"><h2 id="guardTitle">Сохранение приостановлено</h2>
@@ -2036,8 +2041,8 @@ function recordCopy(entry){
 }
 function copyStatus(){
   if(!D)return
-  const {saved,sent,opened}=copyHistory
-  const latest=[saved,sent,opened].filter(Boolean).sort((a,b)=>b.time-a.time)[0]
+  const {saved,sent,opened,telegram}=copyHistory
+  const latest=[saved,sent,opened,telegram].filter(Boolean).sort((a,b)=>b.time-a.time)[0]
   const same=latest&&latest.rev===revision
   const changed=latest&&latest.rev!==revision&&Date.parse(D.savedAt)>=latest.time
   const state=blocked?'Есть несохранённые правки':pending?'Сохраняю…':same?(latest===sent?'Копия актуальна':'Копия актуальна'):changed?'Есть новые правки':latest?'Версии различаются':'Сохранить копию'
@@ -2057,6 +2062,7 @@ function copyDetails(){
     ${row('Последняя сохранённая копия',copyHistory.saved)}
     ${row('Последняя загрузка из файла',copyHistory.opened)}
     ${row('Передано браузеру на скачивание',copyHistory.sent)}
+    ${row('Отправлено в Telegram',copyHistory.telegram)}
     <small>Планер сохраняет правки в браузере. Если скачивание прошло через браузер, проверь завершение в загрузках.</small></div>`
 }
 function backupMenu(){
@@ -2064,6 +2070,8 @@ function backupMenu(){
     <button class=primary onclick="$('loadfile').click()">Выбрать файл JSON для сравнения</button>
     <button onclick="download()">Скачать текущие данные</button>
     <button onclick="saveCopyAs()">Сохранить в папку</button>
+    <button onclick="sendTelegramCopy()">Сохранить и отправить в Telegram</button>
+    <button onclick="telegramSetup()">Настройки Telegram</button>
     <button id=beforePlan hidden>Вернуть версию до добавления целей</button>
     <button id=prior hidden>Вернуть данные до последней замены</button>
     <small>Перед заменой или очисткой планер хранит одну предыдущую версию в этом браузере.</small>
@@ -2149,6 +2157,100 @@ $('loadfile').onchange=async e=>{
     notify('Не удалось прочитать копию этого планера. Данные не изменены.')
   }
 }
+const telegramKey='personal-kmb-v3-telegram'
+function telegramSettings(){
+  try{return JSON.parse(localStorage.getItem(telegramKey))}catch{return null}
+}
+async function telegramRequest(token,method,body){
+  const response=await fetch('https://api.telegram.org/bot'+token+'/'+method,{
+    method:'POST',body,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
+    signal:AbortSignal.timeout(45000)
+  })
+  const data=await response.json()
+  if(!response.ok||!data.ok)throw new Error('Telegram')
+  return data.result
+}
+function telegramSetup(){
+  const connection=telegramSettings()
+  if(connection){
+    modal('Telegram',`<div class=stack>
+      <p>Копии отправляются по нажатию самолётика в личный чат с @${esc(connection.bot)}. Получатель — ${esc(connection.name)}.</p>
+      <button onclick="localStorage.removeItem(telegramKey);telegramSetup()">Отключить на этом устройстве</button>
+    </div>`)
+    return
+  }
+  modal('Подключить Telegram',`<div class=stack>
+    <p>Создай отдельного бота в <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">@BotFather</a> командой <b>/newbot</b>. Вставь сюда выданный токен.</p>
+    <label>Токен бота<input id="botToken" type="password" autocomplete="off" spellcheck="false" placeholder="Токен от @BotFather"></label>
+    <small>Токен хранится в этом браузере отдельно от копий. Любой, у кого есть доступ к этому профилю браузера, сможет воспользоваться ботом.</small>
+    <button class=primary id="connectBot">Далее</button>
+  </div>`)
+  const button=$('connectBot')
+  button.onclick=async()=>{
+    const token=$('botToken').value.trim()
+    if(!/^\d+:[\w-]{25,}$/.test(token))return notify('Проверь токен от @BotFather')
+    button.disabled=true
+    try{
+      const bot=await telegramRequest(token,'getMe')
+      if(!button.isConnected)return
+      const code=uid().replaceAll('-','')
+      modal('Связать личный чат',`<div class=stack>
+        <p>Открой @${esc(bot.username)} по ссылке и нажми «Старт». Затем вернись сюда.</p>
+        <a target="_blank" rel="noopener noreferrer" href="https://t.me/${encodeURIComponent(bot.username)}?start=${code}">Открыть бота в Telegram ↗</a>
+        <small>Если кнопки «Старт» нет, отправь боту это сообщение</small>
+        <code style="overflow-wrap:anywhere;user-select:all">/start ${code}</code>
+        <button class=primary id="findChat">Найти мой чат</button>
+      </div>`)
+      const find=$('findChat')
+      find.onclick=async()=>{
+        find.disabled=true
+        try{
+          const updates=await telegramRequest(token,'getUpdates')
+          if(!find.isConnected)return
+          const message=updates.map(u=>u.message).find(msg=>msg?.chat.type==='private'&&msg.text==='/start '+code)
+          if(!message)return notify('Открой бота по ссылке, нажми «Старт» и повтори поиск.')
+          const chat=message.chat
+          const name=chat.username?'@'+chat.username:chat.first_name+' · '+chat.id
+          modal('Сохранить и отправить в Telegram',`<div class=stack>
+            <p>Твой аккаунт — <b>${esc(name)}</b>. Чат с ботом @${esc(bot.username)}.</p>
+            <p>Сейчас и при каждом нажатии на самолётик КМБ скачает полную копию JSON и отправит её в этот чат.</p>
+            <button class=primary id="pairChat">Подключить и отправить копию</button>
+          </div>`)
+          $('pairChat').onclick=()=>{
+            try{localStorage.setItem(telegramKey,JSON.stringify({token,chat:chat.id,name,bot:bot.username}))}
+            catch{return notify('Браузер не смог сохранить настройки Telegram')}
+            closeBox()
+            sendTelegramCopy()
+          }
+        }catch{notify('Не удалось проверить чат. Проверь интернет и используй отдельного бота для КМБ.')}
+        finally{find.disabled=false}
+      }
+    }catch{notify('Не удалось подключиться к Telegram. Проверь токен и интернет.')}
+    finally{button.disabled=false}
+  }
+}
+async function sendTelegramCopy(){
+  const button=$('telegramCopy')
+  if(button.disabled)return
+  const connection=telegramSettings()
+  if(!connection)return telegramSetup()
+  const copy=makeCopy()
+  download(copy)
+  button.disabled=true
+  notify('Копия передана на скачивание. Отправляю в Telegram…')
+  try{
+    const body=new FormData()
+    body.append('chat_id',connection.chat)
+    body.append('document',copy.blob,copy.name)
+    const result=await telegramRequest(connection.token,'sendDocument',body)
+    if(result.chat.id!==connection.chat||!result.document)throw new Error('Telegram')
+    recordCopy({telegram:{name:copy.name,time:Date.now(),rev:copy.rev}})
+    notify('Копия отправлена в Telegram · '+copy.name)
+  }catch{
+    notify('Скачивание запущено. Проверь чат — Telegram не подтвердил отправку.')
+  }finally{button.disabled=false}
+}
+
 function makeCopy(){
   const data={...D,exportedAt:date()}
   delete data.revision
