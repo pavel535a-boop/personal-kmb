@@ -1183,7 +1183,13 @@ body:has(#board .routes){padding-top:clamp(16px,4vh,52px);padding-inline:2.4vw}
   #board .priorities .matrix .quad{grid-column:auto;padding:7px;min-width:0}
 }
 
-</style></head><body>
+</style><link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Личный КМБ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>#offlineStatus{display:block;text-align:right;font-size:11px;color:#a6a6b5;padding:3px 4px}#offlineStatus[hidden]{display:none}</style>
+</head><body>
 <header><h1 class=grow><time id="todayDate"></time></h1><nav class="planTools"><button class="map-link" onclick="mind()"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="7" width="6" height="6" rx="1"/><path d="M7 10h4V4h3m-3 6v6h3"/><circle cx="16" cy="4" r="2"/><circle cx="16" cy="16" r="2"/></svg>Интеллект-карта</button><button id="photo" aria-label="Скачать проекты в JPEG" title="Скачать проекты, цели и задачи в JPEG" onclick="projectPhoto()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffda88" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="new-project" aria-label="Новый проект" onclick="newP()">＋ Проект</button><button class="add-task" aria-label="Добавить задачу" title="Добавить задачу" onclick="edit()">＋ Задача</button></nav><div class=file-state>
     <div class=source><small>Планер</small><b id=currentFile></b></div>
     <div class=recent><small id=copyLabel>Последняя копия</small><b id=recentFile></b></div>
@@ -2288,4 +2294,27 @@ else if(p&&(!task(d.id).pid||task(d.id).pid===p||confirm('Сменить про�
 else if(d.p&&!m.open)project(d.p,shown[d.p])}
 document.addEventListener('pointerup',release);document.addEventListener('pointercancel',release)
 boot()
-</script></body></html>
+</script><small id="offlineStatus" role="status" hidden></small>
+<script>
+(() => {
+  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+  const status = document.getElementById('offlineStatus');
+  status.hidden = false;
+  status.textContent = 'Подготовка офлайн-режима…';
+  let ready = false;
+  function show() {
+    status.textContent = ready ? (navigator.onLine ? 'Офлайн готов' : 'Офлайн · изменения сохраняются на устройстве') : 'Подготовка офлайн-режима…';
+  }
+  window.addEventListener('online', show);
+  window.addEventListener('offline', show);
+  navigator.serviceWorker.register('./sw.js', {scope: './', updateViaCache: 'none'})
+    .then(() => navigator.serviceWorker.ready)
+    .then(async () => {
+      const cached = await caches.match(new URL('./index.html', location.href).href);
+      if (!cached) throw new Error('Offline shell unavailable');
+      ready = true; show();
+    })
+    .catch(() => { status.textContent = 'Офлайн пока недоступен. Открой программу с интернетом ещё раз.'; });
+})();
+</script>
+</body></html>
