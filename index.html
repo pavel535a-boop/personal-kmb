@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101116"><title>Личный КМБ · Сегодня</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1060px;background:#101116;color:#f5f5fa;font:16px/1.35 system-ui,sans-serif;padding:14px;color-scheme:dark;--a:#c4a4ff}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,39px);letter-spacing:-1px}h2{font-size:22px}h3{font-size:18px}button,input,textarea,select{font:inherit;color:inherit;background:#282931;border:1px solid #393a45;border-radius:12px;padding:9px;min-height:44px;min-width:0}button{cursor:pointer;overflow-wrap:anywhere;touch-action:manipulation}button:hover{border-color:var(--a)}button:focus-visible{outline:2px solid var(--a)}.row,header,.task,.tile{display:flex;align-items:center;gap:8px}.grow{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}.grid,main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}header{margin-bottom:12px}main{grid-template-columns:100%;gap:13px}section,dialog{background:linear-gradient(125deg,#202128,#191a20);border:1px solid #32333d;border-radius:19px;padding:12px;color:inherit;min-width:0}section>h2,section>.row{margin-bottom:7px}.square{width:44px;font-size:22px;padding:0}.plain{background:none;border-color:transparent;padding:3px}.accent{color:var(--a)}.primary{background:#c9afff;color:#191227;font-weight:650}.task{background:#ffffff09;border:1px solid #ffffff12;border-radius:12px;gap:1px;padding:0 4px;min-width:0}.task .grow{font-weight:550}.grip{cursor:grab;touch-action:none;width:29px;flex-shrink:0;color:#a6a6b5;user-select:none;-webkit-touch-callout:none;font-size:22px}.check{width:32px;flex-shrink:0;font-size:24px}.stack{display:grid;gap:5px;grid-template-columns:100%;align-content:start}.focus{border:2px solid #b597e5;background:linear-gradient(120deg,#292537,#1c1c24);display:flex;flex-direction:column;justify-content:center}.focus .task{background:none;border:0;font-size:clamp(18px,2.4vw,26px)}.focus .grow{font-weight:750}.focus h3{color:#d5c2fa}.tile{padding:10px 13px}.dot{width:16px;height:16px;border-radius:50%;flex:none}.tile b{font-size:19px}small,.muted,label{display:block;color:#b8bac9;font-size:14px;font-weight:400}.quad{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,#16171c),#1a1b22)}.quad h3{border-left:4px solid var(--c);padding-left:9px}.over{outline:2px dashed var(--a);outline-offset:-2px}.ghost{position:fixed;pointer-events:none;background:#383049;padding:12px;box-shadow:0 12px 30px #0008;border:1px solid var(--a);border-radius:11px;width:max-content;max-width:72vw;z-index:10}dialog{width:min(590px,96vw);max-height:92dvh;padding:18px;overflow:auto}dialog::backdrop{background:#060811cb;backdrop-filter:blur(4px)}dialog .row{margin:6px 0}label{margin-top:10px}input,textarea,select{display:block;width:100%;margin:4px 0 8px;font-size:16px}textarea{resize:vertical;min-height:68px}dialog h3{margin:14px 0 7px}.wrap{flex-wrap:wrap}footer{margin:12px 0;color:#9798a9;font-size:13px}#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#403458;border-radius:16px;box-shadow:0 8px 26px #0008;padding:12px;width:max-content;max-width:94vw;z-index:15}#digits{font-size:54px;font-variant-numeric:tabular-nums;text-align:center;padding:13px}#alarm{color:#ffcb87}.danger{color:#ffaaad}[hidden]{display:none!important}.timer{color:#d5b9ff;font-variant-numeric:tabular-nums}.empty{color:#b9bac6;border:1px dashed #555765;background:none;width:100%}svg{vertical-align:middle}
-@media(max-width:630px){body{padding:8px;font-size:14px}.grid,main{gap:6px}section{padding:7px;border-radius:14px}.row,header,.tile{gap:4px}h2{font-size:19px}h3,.tile b{font-size:15px}.tile{padding:8px 5px}.dot{width:9px;height:9px}.grip{width:19px;font-size:18px}.check{width:23px;font-size:19px}.task{padding:0 2px}.task .grow{font-size:13px}.focus .task .grow{font-size:16px}.quad h3{font-size:14px;padding-left:4px}.quad .square{width:28px}.task:has(.timer){flex-wrap:wrap}.timer{font-size:13px}.task:has(.timer) .grow{min-width:58%}small{font-size:12px}.square{width:38px}.tile .grow{hyphens:auto}dialog{padding:12px}}
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;background:#101116;color:#f5f5fa;font:16px/1.35 system-ui,sans-serif;padding:14px;color-scheme:dark;--a:#c4a4ff}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,39px);letter-spacing:-1px}h2{font-size:22px}h3{font-size:18px}button,input,textarea,select{font:inherit;color:inherit;background:#282931;border:1px solid #393a45;border-radius:12px;padding:9px;min-height:44px;min-width:0}button{cursor:pointer;overflow-wrap:anywhere;touch-action:manipulation}button:hover{border-color:var(--a)}button:focus-visible{outline:2px solid var(--a)}.row,header,.task,.tile{display:flex;align-items:center;gap:8px}.grow{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}.grid,main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}header{margin-bottom:12px}main{grid-template-columns:100%;gap:13px}section,dialog{background:linear-gradient(125deg,#202128,#191a20);border:1px solid #32333d;border-radius:19px;padding:12px;color:inherit;min-width:0}section>h2,section>.row{margin-bottom:7px}.square{width:44px;font-size:22px;padding:0}.plain{background:none;border-color:transparent;padding:3px}.accent{color:var(--a)}.primary{background:#c9afff;color:#191227;font-weight:650}.task{background:#ffffff09;border:1px solid #ffffff12;border-radius:12px;gap:1px;padding:0 4px;min-width:0}.task .grow{font-weight:550}.grip{cursor:grab;touch-action:none;width:29px;flex-shrink:0;color:#a6a6b5;user-select:none;-webkit-touch-callout:none;font-size:22px}.check{width:32px;flex-shrink:0;font-size:24px}.stack{display:grid;gap:5px;grid-template-columns:100%;align-content:start}.focus{border:2px solid #b597e5;background:linear-gradient(120deg,#292537,#1c1c24);display:flex;flex-direction:column;justify-content:center}.focus .task{background:none;border:0;font-size:clamp(18px,2.4vw,26px)}.focus .grow{font-weight:750}.focus h3{color:#d5c2fa}.tile{padding:10px 13px}.dot{width:16px;height:16px;border-radius:50%;flex:none}.tile b{font-size:19px}small,.muted,label{display:block;color:#b8bac9;font-size:14px;font-weight:400}.quad{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,#16171c),#1a1b22)}.quad h3{border-left:4px solid var(--c);padding-left:9px}.over{outline:2px dashed var(--a);outline-offset:-2px}.ghost{position:fixed;pointer-events:none;background:#383049;padding:12px;box-shadow:0 12px 30px #0008;border:1px solid var(--a);border-radius:11px;width:max-content;max-width:72vw;z-index:10}dialog{width:min(590px,96vw);max-height:92dvh;padding:18px;overflow:auto}dialog::backdrop{background:#060811cb;backdrop-filter:blur(4px)}dialog .row{margin:6px 0}label{margin-top:10px}input,textarea,select{display:block;width:100%;margin:4px 0 8px;font-size:16px}textarea{resize:vertical;min-height:68px}dialog h3{margin:14px 0 7px}.wrap{flex-wrap:wrap}footer{margin:12px 0;color:#9798a9;font-size:13px}#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#403458;border-radius:16px;box-shadow:0 8px 26px #0008;padding:12px;width:max-content;max-width:94vw;z-index:15}.danger{color:#ffaaad}[hidden]{display:none!important}.empty{color:#b9bac6;border:1px dashed #555765;background:none;width:100%}svg{vertical-align:middle}
+@media(max-width:630px){body{padding:8px;font-size:14px}.grid,main{gap:6px}section{padding:7px;border-radius:14px}.row,header,.tile{gap:4px}h2{font-size:19px}h3,.tile b{font-size:15px}.tile{padding:8px 5px}.dot{width:9px;height:9px}.grip{width:19px;font-size:18px}.check{width:23px;font-size:19px}.task{padding:0 2px}.task .grow{font-size:13px}.focus .task .grow{font-size:16px}.quad h3{font-size:14px;padding-left:4px}.quad .square{width:28px}small{font-size:12px}.square{width:38px}.tile .grow{hyphens:auto}dialog{padding:12px}}
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}.choices button{font-size:14px;padding:7px}.choices b{font-size:24px;display:block}.chosen{border-color:#b995ff;background:#413459}
 dialog.sheet{width:min(780px,98vw);max-height:96dvh;padding:0 16px 14px;background:#14151b}
 .sheet>div:first-child{position:sticky;top:0;z-index:2;background:#14151bf7;margin:0;padding:12px 0}
@@ -67,15 +67,12 @@ header .square{font-weight:bold;font-size:24px;letter-spacing:2px}
 #board .feature button.grow{font-size:clamp(26px,2.33vw,41px);line-height:1.1;font-weight:700;letter-spacing:-.032em;padding:8px 0 20px}
 #board .feature button.grow:hover{background:none;color:#41424a}
 #board .feature .row:first-child{margin-top:-7px}
-#board .feature .grip,#board .feature .more{color:#292a32}
+#board .feature .grip{color:#292a32}
 #board .feature .check{justify-items:end}
 #board .feature .check:before{width:23px;height:23px;border:3px solid var(--ink)}
 #board .feature .check:hover:before{background:#111;box-shadow:inset 0 0 0 3px var(--paper)}
-.feature .time-action{display:flex;align-items:center;gap:8px;border:0;border-radius:28px;background:var(--ink);color:white;padding:8px 18px;font-weight:550;margin-right:auto}
-.time-action svg{width:19px;height:19px}
 #board .feature .owner{display:flex;gap:7px;align-items:center;font-size:14px;font-weight:600;max-width:51%;text-align:left;overflow-wrap:anywhere;min-width:0}
 .owner i{height:10px;width:10px;border-radius:50%;flex:none}
-.feature .more{font-size:22px}
 #board .focus .empty{color:var(--ink);border-color:#a1a1ab;margin-top:12px;font-size:clamp(23px,2.1vw,36px);min-height:72px;font-weight:650;line-height:1.15;background:none;padding:0;border:0;margin:auto 0}
 .extras{margin-top:12px;display:grid;gap:8px}
 #board .extras .task,#board .extras .empty{background:#25262b;border-radius:30px;padding:4px 14px 4px 18px}
@@ -116,12 +113,8 @@ header .square{font-weight:bold;font-size:24px;letter-spacing:2px}
 #board .plan .task{border-bottom:1px solid #35363c;min-height:clamp(60px,5vw,86px)}
 #board .plan .grow{font-size:clamp(16px,1.22vw,21px)}
 #board .plan .empty{grid-column:1/-1}
-#board .task:has(.timer):not(.feature){flex-wrap:wrap}
-#board .task:has(.timer) .grow{min-width:50%}
 footer{margin-top:22px;color:#92949d}
 #board .focus h3,#board .focus .feature{color:var(--ink)}
-#board .feature .time-action{font-size:16px;font-weight:550;min-height:44px}
-#board .feature .time-action .timer{color:white}
 #board .focus .empty:hover{text-decoration:underline}
 #board .focus .empty:after{content:" ＋";color:#6b6d74}
 #board .focus:has(.empty) h3{margin-bottom:0}
@@ -136,8 +129,6 @@ footer{margin-top:22px;color:#92949d}
 #board .quad .task .grow{font-weight:400;padding-right:0}
 .stop.current span{font-weight:600}
 #board .feature .row:last-child{gap:6px}
-#board .feature .more{flex:none}
-#board .task .timer{color:#d5c3ff}
 #board .focus:focus-within{--a:#5e4192}
 #board .extras .task .grow{font-weight:600}
 #board button:focus-visible{outline-offset:2px}
@@ -146,7 +137,6 @@ footer{margin-top:22px;color:#92949d}
 #board .destination{overflow-wrap:anywhere}
 #board .task .grip{flex:none}
 #board .task .grow:focus-visible{outline-offset:-1px}
-#board .focus .feature .time-action .timer{font-weight:600}
 #board .plan .zone{align-content:start}
 #board .stop i{pointer-events:none}
 #board .task .check{min-height:44px}
@@ -174,10 +164,8 @@ footer{margin-top:22px;color:#92949d}
   #board .quad{min-height:95px}
   #board .plan .task{min-height:56px}
   #board .feature .owner{font-size:12px}
-  .feature .time-action{padding:7px 10px;font-size:14px}
   #board .feature .row{gap:4px}
   .stop:not(.current){display:none}
-  #board .feature .time-action{font-size:14px}
   #board .projects>.row{margin-bottom:9px}
   #board .focus{padding:16px}
 }
@@ -300,26 +288,16 @@ footer{margin-top:22px;color:#92949d}
   #board .plan .task{min-height:74px}
   body{padding-top:24px;padding-bottom:16px}
 }
-/* Личный план: таймер, сохранение и колонки */
+/* Личный план: сохранение и колонки */
 :root{--gold:#edc36a}
 #board .focus{background:linear-gradient(130deg,#252321,#1b1b1e 76%);border:2px solid var(--gold);color:#fff7e4;box-shadow:0 6px 24px #0002;min-height:215px;flex:none}
 #board .focus .feature,#board .focus h3,#board .focus .empty{color:inherit}
-#board .focus h3.grow,#board .focus .owner,#board .focus .more,#board .focus .grip{color:var(--gold)}
+#board .focus h3.grow,#board .focus .owner,#board .focus .grip{color:var(--gold)}
 #board .focus .check:before{border-color:var(--gold)}
 #board .focus .check:hover:before{background:var(--gold);box-shadow:inset 0 0 0 3px #202024}
 #board .focus .feature button.grow:hover{color:#ffe7b0}
 #board .focus button:focus-visible{outline:2px solid var(--gold)}
-#board .focus .feature .time-action{background:var(--gold);color:#1a1711;margin:0;padding:7px 16px;font-weight:650;font-size:16px;justify-content:center}
-.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#board .focus .duration{display:flex;gap:8px;align-items:center;font-size:clamp(23px,2vw,34px);line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;padding:0 4px 0 0;color:#ffdf92}
-.duration svg{width:22px;height:22px}
-#board .focus .duration .timer{color:#ffdc8d}
 #board .focus .owner{margin-left:auto}
-#board .feature .more{font-size:23px;margin-left:auto;min-width:30px}
-#board .feature .stop-time{font-size:17px;width:40px;color:var(--gold);background:#ffffff0b}
-#elapsed{appearance:none;display:block;width:100%;height:5px;border:none;border-radius:4px;overflow:hidden;background:#49443a;accent-color:var(--gold);margin-top:5px}
-#elapsed::-webkit-progress-bar{background:#49443a}
-#elapsed::-webkit-progress-value{background:var(--gold)}
 #board .today{max-height:none;align-self:start;display:flex;flex-direction:column;min-width:0}
 #board .plan{margin-top:20px;grid-row:auto}
 #board .plan .zone{grid-template-columns:100%}
@@ -370,10 +348,6 @@ header .quick-copy #saveAs svg{width:17px;height:17px}
   .file-state .recent{justify-content:start;grid-column:1}
   #freshness{grid-column:2;grid-row:1/3}
   header time{display:none}
-  #board .feature .controls{gap:4px}
-  #board .focus .feature .time-action{font-size:14px;padding:7px 10px}
-  #board .focus .duration{font-size:22px}
-  #board .duration svg{display:none}
   #board .destination{font-size:15px}
   #board .quad .task .grow{font-size:14px}
 }
@@ -383,7 +357,6 @@ header .quick-copy #saveAs svg{width:17px;height:17px}
   #board .priorities .matrix{grid-template-columns:100%}
   #board .route{min-height:61px}
   #board .stop span{font-size:14px}
-  #board .timer{font-size:inherit}
 }
 @media(max-width:740px){
   header .quick-copy{order:1;flex:1 0 100%}
@@ -392,7 +365,6 @@ header .quick-copy #saveAs svg{width:17px;height:17px}
   .file-state .recent,.file-state .source{flex:auto}
   .file-state small,.file-state b,#freshness{font-size:12px}
   #freshness{text-align:left;padding-left:0;justify-content:start}
-  #board .focus .feature .time-action{padding:6px 12px}
   #board .plan{margin-top:14px}
   #board .priorities{margin-top:18px}
 }
@@ -401,7 +373,6 @@ header .quick-copy button,header .quick-copy #saveAs{display:inline-flex;flex-fl
 header .quick-copy button svg{flex:none}
 header .quick-copy button:first-child{background:#302b20;border-color:#554832}
 #board .focus .feature .owner{min-width:0;max-width:49%}
-#board .focus .feature .more{color:#f4d38a;font-size:21px}
 #board .focus .feature .row{flex-wrap:nowrap}
 #board .route .stop span{font-size:clamp(14px,1.08vw,19px)}
 #board .plan .task .grow{padding:10px 6px}
@@ -420,7 +391,6 @@ header .quick-copy button:first-child{background:#302b20;border-color:#554832}
   #board .route .stop span{font-size:13px}
   header .quick-copy button{font-size:14px}
   header .quick-copy button svg{width:19px}
-  #board .focus .feature .time-action{min-height:42px}
 }
 @media(max-width:900px){
   header .quick-copy{order:1}
@@ -440,9 +410,7 @@ header .quick-copy button:first-child{background:#302b20;border-color:#554832}
 }
 
 
-#board .focus .feature .time-action:hover{background:#ffdb8d}
 #board .today .extras{gap:7px}
-#board .feature .duration:hover{color:#fff2cd}
 header .quick-copy button:focus-visible{outline:2px solid #f1ca79}
 @media(min-width:1000px){
   header{margin-bottom:14px;row-gap:7px}
@@ -473,14 +441,11 @@ header .quick-copy button:focus-visible{outline:2px solid #f1ca79}
   #board .quad .task .grip{width:24px}
 }
 
-#board .feature .time-action{font-variant-numeric:tabular-nums}
-#board .focus .feature .time-action{border:0}
 header .quick-copy button:not(#saveAs){font-size:16px;gap:8px}
 header .file-state b{font-variant-numeric:tabular-nums}
 header .file-state .source{flex-shrink:1}
 #board .focus .feature .grow{min-width:0}
 #board .focus .feature .row .owner{overflow-wrap:anywhere;line-height:1.15}
-#board .feature .more{padding:1px 5px}
 #board .destination{font-weight:680}
 #board .quad .task .grip{opacity:.42}
 #board .quad .task:hover .grip{opacity:1}
@@ -1050,16 +1015,18 @@ body:has(#board .routes){background:#101014}
 #board .plan .zone{grid-template-columns:1fr}
 #board .today .extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #board .today .extras .empty{font-size:13px;padding:3px;text-align:center}
+#board .today .focus{padding:10px 14px;min-height:104px}
+#board .today .focus .feature{min-height:0;padding:0;gap:4px}
+#board .today .focus .feature>.row{margin-top:0}
+#board .today .focus .feature>button.grow,#board .today .focus .empty{padding:4px 0;min-height:38px;line-height:1.2}
 @media(min-width:901px){
 body:has(#board .routes){padding-top:clamp(16px,4vh,52px);padding-inline:2.4vw}
 #board{grid-template-columns:minmax(0,26fr) minmax(0,74fr);column-gap:0;row-gap:clamp(12px,2vh,24px)}
-#board .today{padding:clamp(18px,5vh,65px) 1.45vw 0 0;gap:clamp(10px,2vh,23px)}
+#board .today{padding:10px 1.45vw 0 0;gap:12px}
+#board .today .plan .zone:has(.task){min-height:clamp(190px,29vh,342px)}
 #board .projects{border-left:1px solid #44454c;padding:0 0 0 1.2vw}
-#board .today .focus{padding:clamp(12px,1.15vw,22px);min-height:clamp(174px,22vh,230px)}
+
 #board .today .focus .feature>.grow,#board .today .focus .empty{font-size:clamp(21px,1.7vw,32px)}
-#board .today .focus .controls{gap:7px;flex-wrap:wrap}
-#board .today .focus .duration{font-size:clamp(18px,1.35vw,25px)}
-#board .today .focus .time-action{padding:6px 12px;font-size:15px}
 }
 @media(min-width:901px) and (max-width:1180px){
 #board{grid-template-columns:minmax(0,29fr) minmax(0,71fr)}
@@ -1159,9 +1126,6 @@ body:has(#board .routes){padding-top:clamp(16px,4vh,52px);padding-inline:2.4vw}
   #board .today .focus{min-height:0;padding:9px 12px;border-radius:18px}
   #board .today .focus .feature{min-height:0;padding:0;gap:5px}
   #board .today .focus .feature>.grow,#board .today .focus .empty{font-size:19px;line-height:1.2;padding:4px 0;min-height:38px}
-  #board .today .focus .controls{gap:5px;margin:0;flex-wrap:wrap}
-  #board .today .focus .duration{font-size:17px}
-  #board .today .focus .time-action{padding:5px 10px;font-size:14px}
   #board .today .plan{margin-top:0;min-height:0}
   #board .today .extras{order:3;margin-top:0;gap:4px}
   #board .today .extras .empty{min-height:38px}
@@ -1175,6 +1139,7 @@ body:has(#board .routes){padding-top:clamp(16px,4vh,52px);padding-inline:2.4vw}
   #board .today .plan{grid-column:2;grid-row:1}
   #board .today .extras{grid-column:2;grid-row:2}
   #board .today .plan .zone{gap:3px}
+  #board .today .plan .zone:has(.task){min-height:120px}
   #board .today .plan .task .grow{padding-block:3px}
   #board .projects{padding-top:6px}
   #board .projects .routes{padding-top:8px;gap:10px;--scene:30%}
@@ -1272,7 +1237,7 @@ body header #freshness strong{color:#d7dae3;font-weight:600}
     <button id=freshness onclick="backupMenu()"><strong>Копии</strong><span id="copyState"></span></button>
   </div>
 </header>
-<div id="alarm" role="status"></div><main id="board"></main><footer id="statusLine"></footer><dialog id="modal"></dialog>
+<main id="board"></main><footer id="statusLine"></footer><dialog id="modal"></dialog>
 <dialog id="guard" aria-labelledby="guardTitle"><h2 id="guardTitle">Сохранение приостановлено</h2>
 <p id="reason"></p><div class=stack>
 <button onclick="download()">Скачать данные этой вкладки</button>
@@ -1284,7 +1249,7 @@ body header #freshness strong{color:#d7dae3;font-weight:600}
 const $=id=>document.getElementById(id),m=$('modal'),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),uid=()=>crypto.randomUUID(),date=()=>new Date().toISOString()
 const places={main:'Главное',one:'Дополнительно 1',two:'Дополнительно 2',day:'План дня',q0:'Важно и срочно',q1:'Важно, не срочно',q2:'Прочие цели',project:'Только в проекте'},fixed=k=>['main','one','two'].includes(k),colors=['#70c8ff','#7cdc79','#ffe164','#fc91ba','#bc92ff','#ff9e61']
 let db,D,active='',notice,backup,saveError=false
-const blank=()=>({version:1,projects:[],tasks:[],ideas:[],timer:null}),task=id=>D.tasks.find(t=>t.id===id),proj=id=>D.projects.find(p=>p.id===id),at=k=>D.tasks.filter(t=>!t.done&&t.place===k),steps=id=>D.tasks.filter(t=>!t.done&&t.pid===id)
+const blank=()=>({version:1,projects:[],tasks:[],ideas:[]}),task=id=>D.tasks.find(t=>t.id===id),proj=id=>D.projects.find(p=>p.id===id),at=k=>D.tasks.filter(t=>!t.done&&t.place===k),steps=id=>D.tasks.filter(t=>!t.done&&t.pid===id)
 function example(){
 let d=blank()
 const p={id:uid(),name:'Учебный проект',stage:'Первый этап',goal:'Освоить новый навык',last:'',next:'Выбрать материал',color:colors[0],updated:date()}
@@ -1334,6 +1299,7 @@ function save(replacement=null,source=null){
   const expected=revision
   const next=uid()
   const data=structuredClone(replacement||D)
+  delete data.timer
   data.savedAt=date()
   data.revision=next
   revision=next
@@ -1579,40 +1545,26 @@ function preparePlan(){
 }
 function boot(){
 try{let r=indexedDB.open('personal-kmb-local-v3',1);r.onupgradeneeded=()=>r.result.createObjectStore('data');r.onsuccess=()=>{db=r.result;preparePlan()};r.onerror=()=>{load();fail()}}catch{load();fail()}}
-const clock='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 5v7h6"/></svg>'
 function line(t,inP=false){
-let id=t.id,watch=D.timer?.id===id
-return `<div class=task data-id="${id}"><button class="plain grip" aria-label="Перенести" onclick="edit('${id}')">⠿</button><button class="plain check" aria-label="Завершить" onclick="complete('${id}')">□</button><button class="plain grow" onclick="${!inP&&fixed(t.place)?'timer':'edit'}('${id}')">${esc(t.title)}${inP&&t.place!='project'?`<small>${places[t.place]}</small>`:''}</button>${watch?`<button class="plain timer" onclick="timer('${id}')"></button>`:fixed(t.place)&&!inP?`<button class="plain accent" aria-label="Изменить" onclick="edit('${id}')">⋯</button>`:''}</div>`}
+const id=t.id
+return `<div class=task data-id="${id}"><button class="plain grip" aria-label="Перенести" onclick="edit('${id}')">⠿</button><button class="plain check" aria-label="Завершить" onclick="complete('${id}')">□</button><button class="plain grow" onclick="edit('${id}')">${esc(t.title)}${inP&&t.place!='project'?`<small>${places[t.place]}</small>`:''}</button>${fixed(t.place)&&!inP?`<button class="plain accent" aria-label="Изменить" onclick="edit('${id}')">⋯</button>`:''}</div>`}
 function plus(k){return `<button class="square plain" aria-label="Добавить в ${places[k]}" onclick="edit('','${k}')">＋</button>`}
-function focusControls(id,watch){
-  const key="'"+id+"'"
-  return `<div class=controls>
-    <button class="plain duration" title="Настроить таймер" onclick="timer(${key})">${clock}<span class="${watch?'timer':''}">${watch?'':'30:00'}</span></button>
-    ${watch?`<button class=time-action onclick="pauseTimer()">${D.timer.end?'Ⅱ Пауза':'▶ Продолжить'}</button>
-       <button class="plain stop-time" aria-label="Остановить таймер" onclick="D.timer=null;commit()">■</button>`:
-       `<button class=time-action onclick="run(${key},30)">▶ Старт</button>`}
-    <button class="plain more" aria-label="Изменить главное дело" onclick="edit(${key})">⋯</button>
-    ${watch?'<progress id=elapsed aria-label="Прошло времени" max="1" value="0"></progress>':''}
-  </div>`
-}
 function boardTask(t){
   const id=t.id,main=t.place==='main',fixedSlot=fixed(t.place)
-  const watch=D.timer?.id===id
   const check=`<button class="plain check" aria-label="Завершить: ${esc(t.title)}" onclick="complete('${id}')"></button>`
   const grip='<button class="plain grip" aria-label="Перенести или изменить" onclick="edit(\''+id+'\')">⠿</button>'
-  const title=`<button class="plain grow" title="${esc(t.title)}" onclick="${fixedSlot?'timer':'edit'}('${id}')">${esc(t.title)}</button>`
+  const title=`<button class="plain grow" title="${esc(t.title)}" onclick="edit('${id}')">${esc(t.title)}</button>`
   if(main){
     const p=proj(t.pid)
     return `<div class="task feature" data-id="${id}">
       <div class=row><h3 class=grow>Фокус на сегодня</h3>${p?`<button class="plain owner" onclick="project('${p.id}')"><i style="background:${palette[p.color]||p.color}"></i>${esc(p.name)}</button>`:''}${grip}${check}</div>
       ${title}
-      ${focusControls(id,watch)}
     </div>`
   }
   const back=fixedSlot&&proj(t.pid)&&!proj(t.pid).hidden?'project':'day'
   const hint=back==='project'?'Вернуть в проект без завершения':'Вернуть в план дня без завершения'
   const release=fixedSlot?`<button class="plain unassign" title="${hint}" aria-label="${hint}" onclick="unassignTask('${id}')">↩</button>`:''
-  return `<div class=task data-id="${id}">${check}${title}${release}${watch?`<button class="plain timer" onclick="timer('${id}')"></button>`:''}${grip}</div>`
+  return `<div class=task data-id="${id}">${check}${title}${release}${grip}</div>`
 }
 function unassignTask(id){
  const t=task(id),slot=t.place,p=proj(t.pid)
@@ -1706,7 +1658,6 @@ function draw(){
     <div class=priorities><h2>Приоритеты</h2><div class=matrix>${['#ff7b78','#62d787','#b799ff'].map((c,i)=>`<section class=quad data-zone="q${i}" style="--c:${c}"><div class=row><h3 class=grow>${places['q'+i]}</h3>${plus('q'+i)}</div>${boardZone('q'+i)}</section>`).join('')}</div></div>
     </div>`
 
-  tick()
 }
 
 function commit(){migrate();save();draw()}
@@ -1746,11 +1697,13 @@ if(pid!==null)t.pid=pid
 t.place=k;t.updated=date()
 if(target&&target!==id&&!fixed(k)){let n=D.tasks.indexOf(t),j=D.tasks.indexOf(task(target));D.tasks.splice(n,1);D.tasks.splice(j,0,t)}
 closeBox();commit()}
-function complete(id){let t=task(id),p=active;t.done=t.updated=date();if(D.timer?.id===id)D.timer=null;closeBox();commit();if(proj(p))project(p,shown[p]);notify('В архиве',()=>restore(id))}
+function complete(id){let t=task(id),p=active;t.done=t.updated=date();closeBox();commit();if(proj(p))project(p,shown[p]);notify('В архиве',()=>restore(id))}
 function restore(id){let t=task(id);if(!t?.done)return;delete t.deletedAt;if(fixed(t.place)&&at(t.place).length)t.place='day';delete t.done;t.updated=date();if(t.place==='project'&&proj(t.pid))proj(t.pid).hidden=false;closeBox();commit()}
 function newP(){modal('Новый проект','<form id=addP><input required id=pn placeholder="Название"><button class=primary>Создать</button></form>');$('addP').onsubmit=e=>{e.preventDefault();let name=$('pn').value.trim();if(!name)return;let p={name,id:uid(),updated:date(),color:colors[D.projects.length%6]};D.projects.push(p);commit();project(p.id)}}
 function stage(name){return {id:uid(),name}}
 function migrate(){
+// Старые копии могут содержать запущенный таймер.
+delete D.timer
 for(const t of D.tasks)if(t.place==='q3')t.place='q2'
 for(let p of D.projects){
 if(!p.phases?.length)p.phases=[stage(p.stage||'Первая цель')]
@@ -1763,7 +1716,7 @@ function icon(p){return !p?'○':/книг/i.test(p.name)?'▤':/ментор/i.
 function edit(id='',k='day',pid='',idea='',phase='',isGoal=false){
 let t=task(id),i=D.ideas.find(x=>x.id===idea),origin=active,parent=t?.pid??pid,part=phase||t?.phase||proj(parent)?.current||'',dest=t?.place||k
 const returnGoal=shown[origin],returnScroll=m.scrollTop,railScroll=m.querySelector('.rail')?.scrollLeft
-modal(t?'Задача':'Новая задача',`<form id=editor><label>Что сделать<input id=title required value="${esc(t?.title||i?.title)}"></label><h3>Проект</h3><div class=choices id=pc></div><div id=sc></div><label id=shortField>Коротко для метро<input id=metroLabel maxlength=30 placeholder="1–2 слова · можно оставить пустым" value="${esc(t?.metroLabel||'')}"></label><div id=dc></div><label>Заметка<textarea id=notes>${esc(t?.notes||i?.notes)}</textarea></label><div class="row wrap">${t?`<button type=button onclick="timer('${id}')">Таймер</button><button type=button onclick="complete('${id}')">Завершить</button><button type=button class=danger onclick="deleteTask('${id}')">Удалить</button>`:''}</div></form>`)
+modal(t?'Задача':'Новая задача',`<form id=editor><label>Что сделать<input id=title required value="${esc(t?.title||i?.title)}"></label><h3>Проект</h3><div class=choices id=pc></div><div id=sc></div><label id=shortField>Коротко для метро<input id=metroLabel maxlength=30 placeholder="1–2 слова · можно оставить пустым" value="${esc(t?.metroLabel||'')}"></label><div id=dc></div><label>Заметка<textarea id=notes>${esc(t?.notes||i?.notes)}</textarea></label><div class="row wrap">${t?`<button type=button onclick="complete('${id}')">Завершить</button><button type=button class=danger onclick="deleteTask('${id}')">Удалить</button>`:''}</div></form>`)
 backArrow(()=>{
  if(!proj(origin)){closeBox();return}
  project(origin,returnGoal)
@@ -1850,7 +1803,7 @@ $('remove').onclick=()=>{
  if(!confirm('Перенести цель «'+s.name+'» в архив? Активных задач вместе с ней: '+live.length+'. Цель можно восстановить из архива.'))return
  const stamp=date()
  ;(D.deletedStages??=[]).unshift({id:s.id,name:s.name,pid:id,position:j,resumeNote:s.resumeNote,deletedAt:stamp,linked:related.map(t=>t.id),archived:live.map(t=>t.id)})
- for(const t of live){t.done=t.deletedAt=t.updated=stamp;if(D.timer?.id===t.id)D.timer=null}
+ for(const t of live){t.done=t.deletedAt=t.updated=stamp}
  a.splice(j,1)
  if(!a.length)a.push(stage('Без цели'))
  refresh(a[Math.max(0,j-1)])
@@ -2000,17 +1953,7 @@ $('find').oninput=list;$('iform').onsubmit=e=>{e.preventDefault();if(!$('it').va
 function idea(id){let i=D.ideas.find(x=>x.id===id);modal('Идея',`<input id=it value="${esc(i.title)}"><textarea id=nt placeholder="Заметка">${esc(i.notes)}</textarea><div class="row wrap"><button onclick="ideas()">К списку</button><button class=primary onclick="edit('','day','','${id}')">Сделать задачей</button><button id=del>Удалить</button></div>`)
 $('it').oninput=$('nt').oninput=()=>{i.title=$('it').value.trim()||i.title;i.notes=$('nt').value;i.updated=date();save()}
 $('del').onclick=()=>{if(confirm('Удалить идею?')){i.deletedAt=date();(D.deletedIdeas??=[]).unshift(i);D.ideas=D.ideas.filter(x=>x!==i);save();ideas();notify('Идея в архиве',()=>returnIdea(id))}}}
-function remaining(){let t=D.timer;return t.end?Math.max(0,t.end-Date.now()):t.left}
-function tick(){if(blocked||replacing||!D?.timer)return;let t=D.timer,n=Math.ceil(remaining()/1000),s=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
-document.querySelectorAll('.timer,#digits').forEach(el=>el.textContent=s)
-if($('elapsed'))$('elapsed').value=1-remaining()/(t.duration||t.left||1)
-if(!n){D.timer=null;save();$('alarm').innerHTML=`Интервал завершён · ${esc(task(t.id).title)} <button class=plain onclick="$('alarm').textContent=''">×</button>`;draw();if(active=='timer')timer(t.id)}}
-setInterval(tick,500)
-function timer(id){let t=D.timer,own=t?.id===id
-modal(task(id).title,own?`<div id=digits></div><div class=row><button class="grow primary" onclick="pauseTimer()">${t.end?'Пауза':'Продолжить'}</button><button onclick="D.timer=null;commit();closeBox()">Остановить</button></div>`:`<div class=row>${[15,30,45,60].map(n=>`<button class=grow onclick="$('minutes').value=${n}">${n} мин</button>`).join('')}</div><label>Минуты<input type=number min=1 max=1440 value=30 id=minutes></label><button class=primary onclick="run('${id}')">Начать</button>`,'timer');tick()}
-function run(id,n=+$('minutes').value){if(n<1||n>1440||!Number.isInteger(n))return notify('Выбери от 1 до 1440 минут');if(D.timer&&!confirm('Остановить предыдущий таймер?'))return;D.timer={id,duration:n*60000,left:n*60000,end:Date.now()+n*60000};$('alarm').textContent='';commit();if(task(id).place==='main')closeBox();else timer(id)}
-function pauseTimer(){let t=D.timer;if(t.end){t.left=remaining();t.end=0}else t.end=Date.now()+t.left;commit();if(active==='timer')timer(t.id)}
-function help(){modal('Как пользоваться','<p>Потяни задачу за точки. Чтобы выбрать место касанием, нажми «Выбрать» на пустом месте или открой задачу внутри цели. На пустом месте можно выбрать любую задачу. В фокусе нажми на название для таймера. Квадратик отправляет дело в архив.</p><p>Открой проект и открой заметки и настройки. Поля сохраняются при вводе. Для сортировки задач перетащи строку на другую. Для переноса на доску выведи её за край карточки или используй меню.</p><p>Доска обновляется из других вкладок. Если открытая карточка устарела, планер остановит запись и предложит скачать правки. Удалённые задачи, идеи и цели можно вернуть через архив. Для переноса на другое устройство нажми «На устройство», перенеси JSON и выбери «Загрузить». Перед заменой планер покажет различия. В разделе «Копии» можно посмотреть историю и подключить Telegram. Облачная синхронизация отключена.</p>')}
+function help(){modal('Как пользоваться','<p>Потяни задачу за точки. Чтобы выбрать место касанием, нажми «Выбрать» на пустом месте или открой задачу внутри цели. На пустом месте можно выбрать любую задачу. Нажми на название задачи, чтобы изменить её. Квадратик отправляет дело в архив.</p><p>Открой проект и открой заметки и настройки. Поля сохраняются при вводе. Для сортировки задач перетащи строку на другую. Для переноса на доску выведи её за край карточки или используй меню.</p><p>Доска обновляется из других вкладок. Если открытая карточка устарела, планер остановит запись и предложит скачать правки. Удалённые задачи, идеи и цели можно вернуть через архив. Для переноса на другое устройство нажми «На устройство», перенеси JSON и выбери «Загрузить». Перед заменой планер покажет различия. В разделе «Копии» можно посмотреть историю и подключить Telegram. Облачная синхронизация отключена.</p>')}
 function archive(){
   const groups=[]
   function group(title,rows){
@@ -2045,7 +1988,6 @@ function removeProjectTask(id){
 function deleteTask(id){
   const t=task(id)
   t.deletedAt=t.done=t.updated=date()
-  if(D.timer?.id===id)D.timer=null
   closeBox()
   commit()
   notify('Задача в архиве',()=>restore(id))
@@ -2310,6 +2252,7 @@ async function sendTelegramCopy(){
 
 function makeCopy(){
   const data={...D,exportedAt:date()}
+  delete data.timer
   delete data.revision
   return {
     rev:revision, name:'KMB-'+date().slice(0,19).replace('T','-').replaceAll(':','-')+'Z.json',
@@ -2439,7 +2382,7 @@ let seen=new Set(),str=x=>typeof x=='string'&&x.trim(),ok=x=>{if(!x||!str(x.id)|
 return d?.version===1&&
 (d.deletedIdeas===undefined||Array.isArray(d.deletedIdeas)&&d.deletedIdeas.every(i=>ok(i)&&str(i.title)))&&
 (d.deletedStages===undefined||Array.isArray(d.deletedStages)&&d.deletedStages.every(s=>ok(s)&&str(s.name)&&Number.isSafeInteger(s.position)&&s.position>=0&&d.projects?.some(p=>p.id===s.pid)))&&
-[d.projects,d.tasks,d.ideas].every(Array.isArray)&&d.projects.every(p=>ok(p)&&str(p.name)&&(!p.phases||Array.isArray(p.phases)&&p.phases.every(a=>ok(a)&&str(a.name)))&&/^#[a-f0-9]{6}$/i.test(p.color))&&d.ideas.every(i=>ok(i)&&str(i.title))&&d.tasks.every(t=>ok(t)&&str(t.title)&&(t.place==='q3'||Object.hasOwn(places,t.place))&&(!t.done||str(t.done))&&(!t.deletedAt||str(t.done))&&(t.pid?d.projects.some(p=>p.id===t.pid):t.place!='project'))&&['main','one','two'].every(k=>d.tasks.filter(t=>!t.done&&t.place==k).length<=1)&&(!d.timer||d.tasks.some(t=>t.id===d.timer.id&&!t.done)&&Number.isFinite(d.timer.left)&&Number.isFinite(d.timer.end))}
+[d.projects,d.tasks,d.ideas].every(Array.isArray)&&d.projects.every(p=>ok(p)&&str(p.name)&&(!p.phases||Array.isArray(p.phases)&&p.phases.every(a=>ok(a)&&str(a.name)))&&/^#[a-f0-9]{6}$/i.test(p.color))&&d.ideas.every(i=>ok(i)&&str(i.title))&&d.tasks.every(t=>ok(t)&&str(t.title)&&(t.place==='q3'||Object.hasOwn(places,t.place))&&(!t.done||str(t.done))&&(!t.deletedAt||str(t.done))&&(t.pid?d.projects.some(p=>p.id===t.pid):t.place!='project'))&&['main','one','two'].every(k=>d.tasks.filter(t=>!t.done&&t.place==k).length<=1)}
 
 let drag,stopClick=0
 document.addEventListener('click',e=>{if(Date.now()<stopClick){e.stopImmediatePropagation();e.preventDefault()}},true)
