@@ -1197,7 +1197,7 @@ body header .quick-copy button:focus-visible{outline:2px solid #ffda88;outline-o
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>#offlineStatus{display:block;text-align:right;font-size:11px;color:#a6a6b5;padding:3px 4px}#offlineStatus[hidden]{display:none}</style>
 </head><body>
-<header><h1 class=grow><time id="todayDate"></time></h1><nav class="planTools"><button class="map-link" onclick="mind()"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="7" width="6" height="6" rx="1"/><path d="M7 10h4V4h3m-3 6v6h3"/><circle cx="16" cy="4" r="2"/><circle cx="16" cy="16" r="2"/></svg>Интеллект-карта</button><button id="photo" aria-label="Скачать проекты в JPEG" title="Скачать проекты, цели и задачи в JPEG" onclick="projectPhoto()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffda88" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="new-project" aria-label="Новый проект" onclick="newP()">＋ Проект</button><button class="add-task" aria-label="Добавить задачу" title="Добавить задачу" onclick="edit()">＋ Задача</button></nav><div class=file-state>
+<header><h1 class=grow><time id="todayDate"></time></h1><nav class="planTools"><button class="map-link" onclick="mind()"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="7" width="6" height="6" rx="1"/><path d="M7 10h4V4h3m-3 6v6h3"/><circle cx="16" cy="4" r="2"/><circle cx="16" cy="16" r="2"/></svg>Интеллект-карта</button><button id="photo" aria-label="Скачать JPEG и отправить в подключённый Telegram" title="Скачать снимок проектов и отправить в подключённый Telegram" onclick="projectPhoto()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffda88" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="new-project" aria-label="Новый проект" onclick="newP()">＋ Проект</button><button class="add-task" aria-label="Добавить задачу" title="Добавить задачу" onclick="edit()">＋ Задача</button></nav><div class=file-state>
     <div class=source><small>Планер</small><b id=currentFile></b></div>
     <div class=recent><small id=copyLabel>Последняя копия</small><b id=recentFile></b></div>
     <button id=freshness onclick="backupMenu()"></button>
@@ -2174,7 +2174,7 @@ function telegramSetup(){
   const connection=telegramSettings()
   if(connection){
     modal('Telegram',`<div class=stack>
-      <p>Копии отправляются по нажатию самолётика в личный чат с @${esc(connection.bot)}. Получатель — ${esc(connection.name)}.</p>
+      <p>Самолётик отправляет копию базы, а фотоаппарат — снимок проектов, целей и задач в личный чат с @${esc(connection.bot)}. Получатель — ${esc(connection.name)}.</p>
       <button onclick="localStorage.removeItem(telegramKey);telegramSetup()">Отключить на этом устройстве</button>
     </div>`)
     return
@@ -2260,6 +2260,9 @@ function makeCopy(){
   }
 }
 function projectPhoto(){
+ const button=$('photo')
+ if(button.disabled)return
+ const connection=telegramSettings()
  const projects=projectRows(),now=new Date()
  if(!projects.length)return notify('Нет активных проектов для снимка')
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
@@ -2321,22 +2324,37 @@ function projectPhoto(){
  canvas.width=Math.ceil(W*scale);canvas.height=Math.ceil(y*scale)
  ctx.scale(scale,scale);ctx.fillStyle=bg;ctx.fillRect(0,0,W+2,y+2)
  for(const op of ops)op()
- canvas.toBlob(blob=>{
-   if(!blob)return notify('Не удалось создать JPEG.')
-   const a=document.createElement('a')
-   a.href=URL.createObjectURL(blob)
-   a.download='Мои проекты — телефон '+now.toLocaleDateString('ru-RU')+'.jpg'
-   a.click()
-   setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ button.disabled=true
+ canvas.toBlob(async blob=>{
+   try{
+     if(!blob)return notify('Не удалось создать JPEG.')
+     const name='Мои проекты — телефон '+now.toLocaleDateString('ru-RU')+'.jpg'
+     downloadFile(blob,name)
+     if(!connection)return notify('Скачивание JPEG запущено. Для отправки подключи Telegram в настройках копий.')
+     const {width,height}=canvas
+     const asPhoto=width+height<=10000 && Math.max(width,height)<=20*Math.min(width,height) && blob.size<=10000000
+     const body=new FormData()
+     body.append('chat_id',connection.chat)
+     body.append(asPhoto?'photo':'document',blob,name)
+     notify('Отправляю снимок в Telegram…')
+     const result=await telegramRequest(connection.token,asPhoto?'sendPhoto':'sendDocument',body)
+     if(result.chat.id!==connection.chat || !(asPhoto?result.photo?.length:result.document))throw new Error('Telegram')
+     notify(asPhoto?'Снимок отправлен в Telegram':'Снимок отправлен в Telegram файлом JPEG')
+   }catch{
+     notify('Telegram не подтвердил отправку снимка. Проверь чат с ботом.')
+   }finally{button.disabled=false}
  },'image/jpeg',.94)
 }
-function download(copy=makeCopy()){
+function downloadFile(blob,name){
   const a=document.createElement('a')
-  a.href=URL.createObjectURL(copy.blob)
-  a.download=copy.name
+  a.href=URL.createObjectURL(blob)
+  a.download=name
   a.click()
-  recordCopy({sent:{name:copy.name,time:Date.now(),rev:copy.rev}})
   setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function download(copy=makeCopy()){
+  downloadFile(copy.blob,copy.name)
+  recordCopy({sent:{name:copy.name,time:Date.now(),rev:copy.rev}})
 }
 async function saveCopyAs(){
   const copy=makeCopy()
