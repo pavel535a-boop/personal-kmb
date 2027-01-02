@@ -1252,7 +1252,7 @@ body header #freshness strong{color:#d7dae3;font-weight:600}
 <nav class="quick-copy" aria-label="Копии и снимки">
   <button type="button" id="downloadCopy" onclick="download()" title="Сохранить копию JSON на устройство" aria-label="Сохранить копию JSON на устройство"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1ZM8 3v6h8V3M7 21v-8h10v8"/></svg>На устройство</button>
   <button type="button" id="telegramCopy" onclick="sendTelegramCopy()" title="Отправить копию JSON в Telegram" aria-label="Отправить копию JSON в Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3 2 11l7 2.5L18 6l-7 9 6.5 5L21.5 3ZM11 15l-.5 4 3-2.1"/></svg>В Telegram</button>
-  <button type="button" id="photo" onclick="projectPhoto()" title="Отправить снимок проектов, целей и задач в Telegram" aria-label="Отправить снимок проектов, целей и задач в Telegram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffda88" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>Фото</button>
+  <button type="button" id="photo" onclick="projectPhoto()" title="Отправить снимок дня и проектов в Telegram" aria-label="Отправить снимок дня и проектов в Telegram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffda88" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>Фото</button>
   <button type="button" id="importCopy" onclick="$('loadfile').click()" title="Загрузить копию JSON из файла и сравнить" aria-label="Загрузить копию JSON из файла и сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V5h7l2 3h9v3M3 20l3-9h16l-3 9H3Z"/></svg>Загрузить</button>
 </nav>
 <nav class="planTools"><button class="map-link" aria-label="Интеллект-карта" title="Интеллект-карта" onclick="mind()"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="7" width="6" height="6" rx="1"/><path d="M7 10h4V4h3m-3 6v6h3"/><circle cx="16" cy="4" r="2"/><circle cx="16" cy="16" r="2"/></svg><span>Интеллект-карта</span></button><button class="new-project" aria-label="Новый проект" onclick="newP()">＋ Проект</button><button class="add-task" aria-label="Добавить задачу" title="Добавить задачу" onclick="edit()">＋ Задача</button></nav>
@@ -2202,7 +2202,7 @@ function telegramSetup(){
   const connection=telegramSettings()
   if(connection){
     modal('Telegram',`<div class=stack>
-      <p>«В Telegram» отправляет копию базы JSON, а «Фото» — снимок проектов, целей и задач в личный чат с @${esc(connection.bot)}. Получатель — ${esc(connection.name)}.</p>
+      <p>«В Telegram» отправляет копию базы JSON, а «Фото» — снимок дня и проектов в личный чат с @${esc(connection.bot)}. Получатель — ${esc(connection.name)}.</p>
       <button onclick="localStorage.removeItem(telegramKey);telegramSetup()">Отключить на этом устройстве</button>
     </div>`)
     return
@@ -2241,7 +2241,7 @@ function telegramSetup(){
           const name=chat.username?'@'+chat.username:chat.first_name+' · '+chat.id
           modal('Подключить чат Telegram',`<div class=stack>
             <p>Твой аккаунт — <b>${esc(name)}</b>. Чат с ботом @${esc(bot.username)}.</p>
-            <p>Нажми «В Telegram», чтобы отправить полную копию JSON, или «Фото», чтобы отправить снимок проектов.</p>
+            <p>Нажми «В Telegram», чтобы отправить полную копию JSON, или «Фото», чтобы отправить снимок дня и проектов.</p>
             <button class=primary id="pairChat">Подключить чат</button>
           </div>`)
           $('pairChat').onclick=()=>{
@@ -2293,9 +2293,11 @@ function projectPhoto(){
  const connection=telegramSettings()
  if(!connection)return telegramSetup()
  const projects=projectRows(),now=new Date()
- if(!projects.length)return notify('Нет активных проектов для снимка')
+ const main=at('main')[0],extras=[...at('one'),...at('two')],day=at('day')
+ const hasDay=main||extras.length||day.length
+ if(!projects.length&&!hasDay)return notify('Нет активных проектов или дел для снимка')
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
- const W=390,ink='#f6f7fb',muted='#c3ccda',bg='#0c1017',ops=[]
+ const W=410,ink='#f6f7fb',muted='#c3ccda',bg='#0c1017',ops=[]
  let y=0
  function box(x,top,w,h,r,c){ops.push(()=>{ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,top,w,h,r);ctx.fill()})}
  function label(text,x,top,size,weight,color,width){
@@ -2314,40 +2316,77 @@ function projectPhoto(){
      }
      if(row)lines.push(row)
    }
-   const lh=Math.ceil(size*1.19)
+   const lh=Math.ceil(size*1.15)
    ops.push(()=>{ctx.font=font;ctx.fillStyle=color;ctx.textBaseline='alphabetic';lines.forEach((v,i)=>ctx.fillText(v,x,top+size+i*lh))})
    return lines.length*lh
  }
- const count=projects.reduce((n,p)=>n+p.phases.length,0)
- label('Мои проекты',14,8,19,700,ink,205)
- label(now.toLocaleDateString('ru-RU'),300,12,11,500,muted,85)
- box(16,39,6,6,3,'#ffcb64')
- label('В фокусе',28,34,10,500,'#ffda88',105)
- label('Проектов: '+projects.length+'   /   Целей: '+count,237,34,10,500,muted,150)
- y=55
- projects.forEach((p,index)=>{
+ const gold='#ffda88',blue='#89ceff'
+ const cardWidth=W-16,column=(cardWidth-6)/2,right=8+column+6
+ label('Сегодня',12,4,16,700,ink,205)
+ label(now.toLocaleDateString('ru-RU'),W-86,7,11,500,muted,80)
+ y=29
+ if(hasDay){
+   const start=ops.length,top=y
+   function list(items,x,line,color){
+     for(const item of items){
+       box(x,line+5,4,4,2,color)
+       line+=label(item.title,x+9,line,11,500,ink,column-25)+2
+     }
+     return line
+   }
+   let leftY=top+6
+   if(main){
+     leftY+=label('Фокус дня',16,leftY,11,700,gold,column-16)+2
+     leftY+=label(main.title,16,leftY,13,700,ink,column-16)+4
+   }
+   if(extras.length){
+     leftY+=label('Дополнительно',16,leftY,10,700,gold,column-16)+2
+     leftY=list(extras,16,leftY,gold)
+   }
+   if(!main&&!extras.length)leftY+=label('Фокус не выбран',16,leftY,11,500,muted,column-16)
+   let rightY=top+6
+   rightY+=label('План дня',right+8,rightY,11,700,blue,column-16)+3
+   rightY=list(day,right+8,rightY,blue)
+   if(!day.length)rightY+=label('Пока пусто',right+8,rightY,11,400,muted,column-16)
+   y=Math.max(leftY,rightY)+5
+   const content=ops.splice(start)
+   box(8,top,column,y-top,9,'#29241e')
+   box(right,top,column,y-top,9,'#142537')
+   ops.push(...content)
+   y+=5
+ }
+ if(projects.length){
+   const count=projects.reduce((n,p)=>n+p.phases.length,0)
+   label('Мои проекты',12,y,14,700,ink,125)
+   box(145,y+7,5,5,2,'#ffcb64')
+   label('В фокусе',155,y+3,10,500,gold,76)
+   label('Проектов: '+projects.length+'   /   Целей: '+count,W-158,y+3,10,500,muted,150)
+   y+=21
+ }
+ for(const p of projects){
    const top=y,start=ops.length,accent=palette[p.color]||p.color,parent=parentProject(p)
    const tasks=steps(p.id).filter(t=>!t.deletedAt)
-   y+=5
-   box(17,y+4,4,13,2,accent)
-   y+=label(p.name,28,y,14,700,accent,parent?192:345)+2
-   if(parent)label(parent.name,235,top+8,10,500,'#99a8bf',138)
+   y+=4
+   box(16,y+2,4,12,2,accent)
+   const titleHeight=label(p.name,26,y,13,700,accent,parent?210:W-42)
+   const parentHeight=parent?label(parent.name,244,y,10,500,'#99a8bf',W-260):0
+   y+=Math.max(titleHeight,parentHeight)
    for(const goal of p.phases){
      const current=goal.id===p.current
-     box(18,y+7,5,5,2.5,current?'#ffcb64':'#525e70')
-     y+=label(goal.name,29,y,12.2,650,ink,343)+1
+     box(17,y+6,5,5,2.5,current?'#ffcb64':'#525e70')
+     y+=label(goal.name,27,y,12,650,ink,W-43)
      for(const task of tasks.filter(t=>t.phase===goal.id)){
-       box(31,y+7,3,3,1.5,'#76849a')
-       y+=label(task.title,40,y,10.8,400,muted,333)
+       box(30,y+6,3,3,1.5,'#76849a')
+       y+=label(task.title,38,y,10.8,400,muted,W-54)
      }
-     y+=3
+     y+=2
    }
-   y+=3
+   y+=2
    const front=ops.splice(start)
-   box(8,top,374,y-top,10,'#171e29')
+   box(8,top,cardWidth,y-top,9,'#171e29')
    ops.push(...front)
-   y+=5
- })
+   y+=4
+ }
  const scale=Math.min(3,30000/y,Math.sqrt(45000000/(W*y)))
  if(scale<.6)return notify('Слишком много текста для одного читаемого снимка.')
  canvas.width=Math.ceil(W*scale);canvas.height=Math.ceil(y*scale)
