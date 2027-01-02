@@ -1212,6 +1212,34 @@ body header #freshness strong{color:#d7dae3;font-weight:600}
   body header .planTools button,body header>button{min-width:34px;padding-inline:4px}
   body header #freshness{gap:4px;padding:0}
 }
+@media(min-width:901px) and (orientation:landscape){
+  body:has(#board .routes){padding-top:7px}
+  body header{margin-bottom:3px;padding-block:0;row-gap:0}
+  #board{row-gap:9px}
+  #board .today{padding-top:4px;gap:8px}
+  #board .today .extras,#board .today .plan{margin-top:0}
+  #board .today .plan .zone:has(.task){min-height:clamp(152px,26vh,304px)}
+  #board .projects .routes{--scene:min(31%,38vh);padding-top:clamp(12px,calc(7vh - 39px),36px);gap:10px}
+  #board .illustrated .branches{padding-block:7px}
+  #board .priorities .matrix{align-items:start}
+}
+@media(min-width:901px) and (max-height:740px){
+  body header #freshness{min-height:28px}
+  #board .projects .routes .family .route{min-height:45px}
+  #board .today .focus{padding-block:6px}
+  #board .today .plan .zone:has(.task){min-height:152px}
+}
+@media(min-width:901px) and (max-width:1190px) and (orientation:landscape){
+  #board .projects .routes{--scene:min(28%,38vh)}
+  #board .today .extras:not(:has(.task)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #board .today .plan .zone:has(.task){min-height:152px}
+}
+@media(min-width:901px) and (max-height:630px){
+  #board .today{gap:5px}
+  #board .today .extras .empty{min-height:40px}
+  #board .today .plan .zone:has(.task){min-height:144px}
+  #board .plan .zone .task{min-height:36px}
+}
 .stack a[href^="https://t.me/"]{color:#69ccff}
 </style><link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
