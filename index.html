@@ -1183,12 +1183,70 @@ body:has(#board .routes){padding-top:clamp(16px,4vh,52px);padding-inline:2.4vw}
   #board .priorities .matrix .quad{grid-column:auto;padding:7px;min-width:0}
 }
 
-body header .quick-copy button:is(#downloadCopy,#telegramCopy,#importCopy){flex:none;width:42px;min-width:42px;min-height:42px;height:42px;padding:0}
-body header .quick-copy svg{width:21px;height:21px}
-body header .quick-copy #telegramCopy{background:#18374c}
-body header .quick-copy #telegramCopy svg{color:#69ccff}
-body header .quick-copy #telegramCopy:disabled{opacity:.55;cursor:progress}
-body header .quick-copy button:focus-visible{outline:2px solid #ffda88;outline-offset:-3px}
+body header{gap:6px;row-gap:2px;flex-wrap:wrap}
+body header>button.ideas{order:0}
+body header nav.planTools button{height:44px;min-height:44px;width:auto}
+body header .quick-copy #importCopy{border-radius:0}
+body header :is(.quick-copy,.planTools){order:0;flex:0 0 auto;margin:0;flex-wrap:nowrap}
+body header>button,body header nav button{
+  flex:none;order:0;width:auto;min-width:42px;height:44px;min-height:44px;
+  padding:0 11px;gap:6px;font-size:15px;font-weight:550;white-space:nowrap
+}
+body header>button{border:1px solid #393c44;border-radius:12px;background:#202228}
+body header .quick-copy button:is(#downloadCopy,#telegramCopy,#photo,#importCopy){
+  width:auto;min-width:44px;height:44px;min-height:44px;margin:0;padding:0 11px;gap:6px;font-size:15px!important
+}
+body header .quick-copy svg{width:19px;height:19px}
+body header .quick-copy :is(#telegramCopy,#photo){background:#18374c}
+body header .quick-copy :is(#telegramCopy,#photo) svg{color:#69ccff}
+body header .quick-copy :disabled{opacity:.55;cursor:progress}
+body header button:focus-visible{outline:2px solid #ffda88;outline-offset:-3px}
+body header .planTools .add-task,body header>button.ideas{font-size:15px;width:auto;gap:5px}
+body header h1.grow{order:1;flex:0 0 auto;margin:0}
+body header #todayDate{display:block;font-size:19px}
+body header .file-state{order:2;display:flex;flex:0 0 auto;margin:0}
+body header #freshness{display:flex;gap:8px;align-items:center;min-height:36px;font-size:13px}
+body header #freshness strong{color:#d7dae3;font-weight:600}
+@media(max-width:1550px){
+  body header h1.grow{flex:1 0 51%}
+  body header nav.planTools{flex:1 0 auto}
+  body header nav.planTools button{flex:1}
+}
+@media(max-width:1150px){
+  body header{column-gap:4px}
+  body header>button,body header .planTools button,body header>button.ideas,
+  body header .quick-copy button:is(#downloadCopy,#telegramCopy,#photo,#importCopy){
+    padding:0 7px;gap:4px;font-size:14px!important
+  }
+  body header .map-link span{display:none}
+}
+@media(max-width:920px){
+  body header .quick-copy svg,body header .ideas svg{display:none}
+  body header nav.planTools .map-link{min-width:44px}
+  body header nav.planTools button{flex:1}
+  body header nav.planTools{flex:1 0 auto}
+  body header .quick-copy :is(#photo,#telegramCopy) svg{display:block;width:17px}
+  body header>button,body header .planTools button,body header>button.ideas,
+  body header .quick-copy button:is(#downloadCopy,#telegramCopy,#photo,#importCopy){
+    padding:0 5px;font-size:13px!important
+  }
+}
+@media(max-width:740px){
+  body header nav.quick-copy,body header nav.planTools{flex:1 0 100%}
+  body header .quick-copy button:is(#downloadCopy,#telegramCopy,#photo,#importCopy){flex:1 0 auto}
+  body header nav.planTools{flex:1 0 auto}
+  body header .quick-copy svg{display:block;width:17px}
+  body header #todayDate{font-size:16px}
+  body header h1.grow{flex:1 0 auto}
+  body header #freshness{font-size:12px}
+}
+@media(max-width:530px){
+  body header nav.quick-copy{display:grid;grid-template-columns:1.28fr 1fr .74fr 1fr}
+  body header .quick-copy button:is(#downloadCopy,#telegramCopy,#photo,#importCopy){flex-direction:column;gap:2px;font-size:12px!important;padding:0;height:52px}
+  body header .quick-copy svg{display:block;width:17px;height:17px}
+  body header .planTools button,body header>button{min-width:34px;padding-inline:4px}
+  body header #freshness{gap:4px;padding:0}
+}
 .stack a[href^="https://t.me/"]{color:#69ccff}
 </style><link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
@@ -1197,18 +1255,23 @@ body header .quick-copy button:focus-visible{outline:2px solid #ffda88;outline-o
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>#offlineStatus{display:block;text-align:right;font-size:11px;color:#a6a6b5;padding:3px 4px}#offlineStatus[hidden]{display:none}</style>
 </head><body>
-<header><h1 class=grow><time id="todayDate"></time></h1><nav class="planTools"><button class="map-link" onclick="mind()"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="7" width="6" height="6" rx="1"/><path d="M7 10h4V4h3m-3 6v6h3"/><circle cx="16" cy="4" r="2"/><circle cx="16" cy="16" r="2"/></svg>Интеллект-карта</button><button id="photo" aria-label="Скачать JPEG и отправить в подключённый Telegram" title="Скачать снимок проектов и отправить в подключённый Telegram" onclick="projectPhoto()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffda88" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="new-project" aria-label="Новый проект" onclick="newP()">＋ Проект</button><button class="add-task" aria-label="Добавить задачу" title="Добавить задачу" onclick="edit()">＋ Задача</button></nav><div class=file-state>
+<header>
+<nav class="quick-copy" aria-label="Копии и снимки">
+  <button type="button" id="downloadCopy" onclick="download()" title="Сохранить копию JSON на устройство" aria-label="Сохранить копию JSON на устройство"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1ZM8 3v6h8V3M7 21v-8h10v8"/></svg>На устройство</button>
+  <button type="button" id="telegramCopy" onclick="sendTelegramCopy()" title="Отправить копию JSON в Telegram" aria-label="Отправить копию JSON в Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3 2 11l7 2.5L18 6l-7 9 6.5 5L21.5 3ZM11 15l-.5 4 3-2.1"/></svg>В Telegram</button>
+  <button type="button" id="photo" onclick="projectPhoto()" title="Отправить снимок проектов, целей и задач в Telegram" aria-label="Отправить снимок проектов, целей и задач в Telegram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffda88" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>Фото</button>
+  <button type="button" id="importCopy" onclick="$('loadfile').click()" title="Загрузить копию JSON из файла и сравнить" aria-label="Загрузить копию JSON из файла и сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V5h7l2 3h9v3M3 20l3-9h16l-3 9H3Z"/></svg>Загрузить</button>
+</nav>
+<nav class="planTools"><button class="map-link" aria-label="Интеллект-карта" title="Интеллект-карта" onclick="mind()"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="7" width="6" height="6" rx="1"/><path d="M7 10h4V4h3m-3 6v6h3"/><circle cx="16" cy="4" r="2"/><circle cx="16" cy="16" r="2"/></svg><span>Интеллект-карта</span></button><button class="new-project" aria-label="Новый проект" onclick="newP()">＋ Проект</button><button class="add-task" aria-label="Добавить задачу" title="Добавить задачу" onclick="edit()">＋ Задача</button></nav>
+<button class="ideas" aria-label="Идеи" title="Идеи" onclick="ideas()"><svg class="ideas-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4"/></svg>Идеи</button>
+<button onclick="archive()">Архив</button>
+<button onclick="help()" aria-label="Как пользоваться" title="Как пользоваться">?</button>
+<h1 class=grow><time id="todayDate"></time></h1><div class=file-state>
     <div class=source><small>Планер</small><b id=currentFile></b></div>
     <div class=recent><small id=copyLabel>Последняя копия</small><b id=recentFile></b></div>
-    <button id=freshness onclick="backupMenu()"></button>
-  </div><div class="quick-copy">
-<button type="button" id="downloadCopy" onclick="download()" title="Скачать копию JSON" aria-label="Скачать копию JSON">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
-<button type="button" id="telegramCopy" onclick="sendTelegramCopy()" title="Сохранить копию и отправить в Telegram" aria-label="Сохранить копию и отправить в Telegram">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3 2 11l7 2.5L18 6l-7 9 6.5 5L21.5 3ZM11 15l-.5 4 3-2.1"/></svg></button>
-<button type="button" id="importCopy" onclick="$('loadfile').click()" title="Загрузить и сравнить копию JSON" aria-label="Загрузить и сравнить копию JSON">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></button>
-</div><button class="ideas" aria-label="Идеи" title="Идеи" onclick="ideas()"><svg class="ideas-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4"/></svg>Идеи</button><button class=square onclick="menu()" aria-label="Меню">⋯</button></header>
+    <button id=freshness onclick="backupMenu()"><strong>Копии</strong><span id="copyState"></span></button>
+  </div>
+</header>
 <div id="alarm" role="status"></div><main id="board"></main><footer id="statusLine"></footer><dialog id="modal"></dialog>
 <dialog id="guard" aria-labelledby="guardTitle"><h2 id="guardTitle">Сохранение приостановлено</h2>
 <p id="reason"></p><div class=stack>
@@ -1307,7 +1370,7 @@ function save(replacement=null,source=null){
       if(replacement){
         closeBox()
         load(data)
-        notify('Данные заменены. Вернуть прежние можно через меню копий.')
+        notify('Данные заменены. Вернуть прежние можно в разделе «Копии».')
       }
 
       updates?.postMessage(next)
@@ -1947,9 +2010,7 @@ function timer(id){let t=D.timer,own=t?.id===id
 modal(task(id).title,own?`<div id=digits></div><div class=row><button class="grow primary" onclick="pauseTimer()">${t.end?'Пауза':'Продолжить'}</button><button onclick="D.timer=null;commit();closeBox()">Остановить</button></div>`:`<div class=row>${[15,30,45,60].map(n=>`<button class=grow onclick="$('minutes').value=${n}">${n} мин</button>`).join('')}</div><label>Минуты<input type=number min=1 max=1440 value=30 id=minutes></label><button class=primary onclick="run('${id}')">Начать</button>`,'timer');tick()}
 function run(id,n=+$('minutes').value){if(n<1||n>1440||!Number.isInteger(n))return notify('Выбери от 1 до 1440 минут');if(D.timer&&!confirm('Остановить предыдущий таймер?'))return;D.timer={id,duration:n*60000,left:n*60000,end:Date.now()+n*60000};$('alarm').textContent='';commit();if(task(id).place==='main')closeBox();else timer(id)}
 function pauseTimer(){let t=D.timer;if(t.end){t.left=remaining();t.end=0}else t.end=Date.now()+t.left;commit();if(active==='timer')timer(t.id)}
-function menu(){modal('Личный КМБ',`<div class=stack><button onclick="archive()">Архив</button><button onclick="download()">Скачать копию JSON</button><button onclick="backupMenu()">Резервные копии · восстановить</button><button onclick="help()">Как пользоваться</button><button class=danger onclick="reset()">Очистить планер</button><small>Данные хранятся в этом браузере. Перед перемещением файла или сменой браузера скачай копию.</small></div>`)}
-function help(){modal('Как пользоваться','<p>Потяни задачу за точки. Чтобы выбрать место касанием, нажми «Выбрать» на пустом месте или открой задачу внутри цели. На пустом месте можно выбрать любую задачу. В фокусе нажми на название для таймера. Квадратик отправляет дело в архив.</p><p>Открой проект и открой заметки и настройки. Поля сохраняются при вводе. Для сортировки задач перетащи строку на другую. Для переноса на доску выведи её за край карточки или используй меню.</p><p>Доска обновляется из других вкладок. Если открытая карточка устарела, планер остановит запись и предложит скачать правки. Удалённые задачи, идеи и цели можно вернуть через архив. Для переноса на другое устройство скачай JSON и восстанови его через меню. Облачная синхронизация отключена.</p>')}
-function reset(){if(confirm('Очистить весь планер? Перед этим будет предложена копия.')){download();if(confirm('Данные будут заменены пустым планером. Продолжить?'))save(blank())}}
+function help(){modal('Как пользоваться','<p>Потяни задачу за точки. Чтобы выбрать место касанием, нажми «Выбрать» на пустом месте или открой задачу внутри цели. На пустом месте можно выбрать любую задачу. В фокусе нажми на название для таймера. Квадратик отправляет дело в архив.</p><p>Открой проект и открой заметки и настройки. Поля сохраняются при вводе. Для сортировки задач перетащи строку на другую. Для переноса на доску выведи её за край карточки или используй меню.</p><p>Доска обновляется из других вкладок. Если открытая карточка устарела, планер остановит запись и предложит скачать правки. Удалённые задачи, идеи и цели можно вернуть через архив. Для переноса на другое устройство нажми «На устройство», перенеси JSON и выбери «Загрузить». Перед заменой планер покажет различия. В разделе «Копии» можно посмотреть историю и подключить Telegram. Облачная синхронизация отключена.</p>')}
 function archive(){
   const groups=[]
   function group(title,rows){
@@ -2045,16 +2106,16 @@ function copyStatus(){
   const latest=[saved,sent,opened,telegram].filter(Boolean).sort((a,b)=>b.time-a.time)[0]
   const same=latest&&latest.rev===revision
   const changed=latest&&latest.rev!==revision&&Date.parse(D.savedAt)>=latest.time
-  const state=blocked?'Есть несохранённые правки':pending?'Сохраняю…':same?(latest===sent?'Копия актуальна':'Копия актуальна'):changed?'Есть новые правки':latest?'Версии различаются':'Сохранить копию'
+  const state=blocked?'Есть несохранённые правки':pending?'Сохраняю…':same?(latest===sent?'Проверь загрузки':latest===telegram?'Отправлено в Telegram':latest===opened?'Загружено из файла':'Файл сохранён'):changed?'Есть новые правки':latest?'Версии различаются':'Копий пока нет'
   const detail=latest?latest.name:'Копий пока нет'
   $('currentFile').textContent=plannerFile+' · '+(pending?'Сохраняю…':localTime(Date.parse(D.savedAt)))
   $('currentFile').title=decodeURIComponent(location.pathname)
   $('copyLabel').textContent=latest&&latest===opened?'Загружено из':'Последняя копия'
   $('recentFile').textContent=detail
   $('recentFile').title=latest?detail+' · '+localTime(latest.time):detail
-  $('freshness').textContent=state
-  $('freshness').title=$('recentFile').title
-  $('freshness').classList.toggle('synced',!!same&&!pending&&!blocked)
+  $('copyState').textContent=state
+  $('freshness').title='Резервные копии и настройки Telegram · '+$('recentFile').title
+  $('freshness').classList.toggle('synced',!!same&&latest!==sent&&!pending&&!blocked)
 }
 function copyDetails(){
   const row=(label,item)=>item?`<div class=file-entry><small>${label} · ${localTime(item.time)}</small><b>${esc(item.name)}</b></div>`:''
@@ -2066,15 +2127,12 @@ function copyDetails(){
     <small>Планер сохраняет правки в браузере. Если скачивание прошло через браузер, проверь завершение в загрузках.</small></div>`
 }
 function backupMenu(){
-  modal('Резервные копии',`${copyDetails()}<div class=stack>
-    <button class=primary onclick="$('loadfile').click()">Выбрать файл JSON для сравнения</button>
-    <button onclick="download()">Скачать текущие данные</button>
+  modal('Копии',`${copyDetails()}<div class=stack>
     <button onclick="saveCopyAs()">Сохранить в папку</button>
-    <button onclick="sendTelegramCopy()">Сохранить и отправить в Telegram</button>
     <button onclick="telegramSetup()">Настройки Telegram</button>
     <button id=beforePlan hidden>Вернуть версию до добавления целей</button>
     <button id=prior hidden>Вернуть данные до последней замены</button>
-    <small>Перед заменой или очисткой планер хранит одну предыдущую версию в этом браузере.</small>
+    <small>Перед заменой планер хранит одну предыдущую версию в этом браузере.</small>
   </div>`,'copies')
   if(!db)return
   const before=$('beforePlan')
@@ -2127,7 +2185,7 @@ function compareCopy(data,name,fileTime=0,fromFile=false){
     </table>
     <small class=filename>${esc(name)} · ${exported?'Копия создана '+localTime(exported):fileTime?'Дата файла '+localTime(fileTime):'Без даты экспорта'}</small>
     <p class=warning>${warning}${esc(lost)}Записи из копии полностью заменят текущие. Данные не объединятся.</p>
-    <small>Перед заменой планер автоматически сохранит предыдущую версию в меню «Резервные копии».</small>
+    <small>Перед заменой планер автоматически сохранит предыдущую версию в разделе «Копии».</small>
     <div class=stack>
       <button onclick="download()">Скачать текущие данные</button>
       <div class="row wrap"><button class="grow primary" id=cancelCopy>Отмена</button><button class="grow danger" id=applyCopy>Заменить данные</button></div>
@@ -2174,7 +2232,7 @@ function telegramSetup(){
   const connection=telegramSettings()
   if(connection){
     modal('Telegram',`<div class=stack>
-      <p>Самолётик отправляет копию базы, а фотоаппарат — снимок проектов, целей и задач в личный чат с @${esc(connection.bot)}. Получатель — ${esc(connection.name)}.</p>
+      <p>«В Telegram» отправляет копию базы JSON, а «Фото» — снимок проектов, целей и задач в личный чат с @${esc(connection.bot)}. Получатель — ${esc(connection.name)}.</p>
       <button onclick="localStorage.removeItem(telegramKey);telegramSetup()">Отключить на этом устройстве</button>
     </div>`)
     return
@@ -2211,16 +2269,16 @@ function telegramSetup(){
           if(!message)return notify('Открой бота по ссылке, нажми «Старт» и повтори поиск.')
           const chat=message.chat
           const name=chat.username?'@'+chat.username:chat.first_name+' · '+chat.id
-          modal('Сохранить и отправить в Telegram',`<div class=stack>
+          modal('Подключить чат Telegram',`<div class=stack>
             <p>Твой аккаунт — <b>${esc(name)}</b>. Чат с ботом @${esc(bot.username)}.</p>
-            <p>Сейчас и при каждом нажатии на самолётик КМБ скачает полную копию JSON и отправит её в этот чат.</p>
-            <button class=primary id="pairChat">Подключить и отправить копию</button>
+            <p>Нажми «В Telegram», чтобы отправить полную копию JSON, или «Фото», чтобы отправить снимок проектов.</p>
+            <button class=primary id="pairChat">Подключить чат</button>
           </div>`)
           $('pairChat').onclick=()=>{
             try{localStorage.setItem(telegramKey,JSON.stringify({token,chat:chat.id,name,bot:bot.username}))}
             catch{return notify('Браузер не смог сохранить настройки Telegram')}
             closeBox()
-            sendTelegramCopy()
+            notify('Telegram подключён. Выбери «В Telegram» или «Фото».')
           }
         }catch{notify('Не удалось проверить чат. Проверь интернет и используй отдельного бота для КМБ.')}
         finally{find.disabled=false}
@@ -2235,9 +2293,8 @@ async function sendTelegramCopy(){
   const connection=telegramSettings()
   if(!connection)return telegramSetup()
   const copy=makeCopy()
-  download(copy)
   button.disabled=true
-  notify('Копия передана на скачивание. Отправляю в Telegram…')
+  notify('Отправляю копию в Telegram…')
   try{
     const body=new FormData()
     body.append('chat_id',connection.chat)
@@ -2247,7 +2304,7 @@ async function sendTelegramCopy(){
     recordCopy({telegram:{name:copy.name,time:Date.now(),rev:copy.rev}})
     notify('Копия отправлена в Telegram · '+copy.name)
   }catch{
-    notify('Скачивание запущено. Проверь чат — Telegram не подтвердил отправку.')
+    notify('Telegram не подтвердил отправку копии. Проверь чат с ботом.')
   }finally{button.disabled=false}
 }
 
@@ -2263,6 +2320,7 @@ function projectPhoto(){
  const button=$('photo')
  if(button.disabled)return
  const connection=telegramSettings()
+ if(!connection)return telegramSetup()
  const projects=projectRows(),now=new Date()
  if(!projects.length)return notify('Нет активных проектов для снимка')
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
@@ -2329,8 +2387,6 @@ function projectPhoto(){
    try{
      if(!blob)return notify('Не удалось создать JPEG.')
      const name='Мои проекты — телефон '+now.toLocaleDateString('ru-RU')+'.jpg'
-     downloadFile(blob,name)
-     if(!connection)return notify('Скачивание JPEG запущено. Для отправки подключи Telegram в настройках копий.')
      const {width,height}=canvas
      const asPhoto=width+height<=10000 && Math.max(width,height)<=20*Math.min(width,height) && blob.size<=10000000
      const body=new FormData()
@@ -2355,6 +2411,7 @@ function downloadFile(blob,name){
 function download(copy=makeCopy()){
   downloadFile(copy.blob,copy.name)
   recordCopy({sent:{name:copy.name,time:Date.now(),rev:copy.rev}})
+  notify('Копия JSON передана браузеру. Проверь загрузки.')
 }
 async function saveCopyAs(){
   const copy=makeCopy()
